@@ -596,6 +596,7 @@ function vArchivio(){
   return h + ms.map(e=>{ const lus=[], lu=null, res=e.result&&e.result.us!=null&&e.result.them!=null;
     const out = res ? (+e.result.us>+e.result.them?['V','si']:+e.result.us===+e.result.them?['N','forse']:['P','no']) : null;
     return `<details class="card"><summary style="color:inherit;justify-content:space-between;gap:10px"><span><span class="mute" style="font-size:13px">${esc([e.uisp ? e.uisp+'ª giornata' : '', fmtD(e)].filter(Boolean).join(' · '))}</span><br><b class="cond" style="font-size:21px">${esc(evName(e))}</b></span><span class="row" style="gap:6px">${lu?`<span class="chip">${esc(lu.module)}${lus.length>1?' +'+(lus.length-1):''}</span>`:''}${res?`<span class="res">${esc(e.result.us)}–${esc(e.result.them)}</span><span class="chip ${out[1]}">${out[0]}</span>`:'<span class="chip forse">Risultato in aggiornamento</span>'}</span></summary>
+    ${S.scoutAll && stPlayed(S.scoutAll[e.id]) ? `<button class="sec" data-act="stGo" data-e="${esc(e.id)}">📊 Statistiche dello scouting</button>` : ''}
     ${e.notes?`<p class="txt mute">${esc(e.notes)}</p>`:''}</details>`; }).join('');
 }
 function vRosa(){
@@ -734,7 +735,7 @@ function vScouting(){
   const lockBar = mine ? `<div class="sc-lock on"><span>✍️ Stai facendo lo scouting di questa partita</span><button class="lnk" data-act="scLeave">Lascia</button></div>`
     : free ? `<div class="sc-lock"><span>Nessuno sta facendo lo scouting di questa partita.</span><button class="pri" data-act="scTake">✋ Segna tu</button></div>`
     : `<div class="sc-lock busy"><span>🔒 <b>${who}</b> sta facendo lo scouting di questa partita: puoi solo guardare.</span></div>`;
-  let h = `<div class="row sp"><h2>Scouting</h2></div>
+  let h = `<div class="row sp"><h2>Scouting</h2><button class="sec st-btn" data-act="go" data-t="statistiche">📂 Statistiche partite</button></div>
   <section class="card"><select data-ch="scev" aria-label="Partita">${matches.map(m=>`<option value="${esc(m.id)}" ${m.id===eid?'selected':''}>${esc(fmtD(m)||'')} – ${esc(evName(m))}</option>`).join('')}</select>
     <div class="sc-score"><span>${us}</span><b>${gUs} – ${gThem}</b><span>${opp}</span></div>
     <div class="sc-clock"><span class="sc-half">${d.half}° tempo</span><span class="sc-time" id="scTime">${mmss(secs)}</span></div>
@@ -761,25 +762,7 @@ function vScouting(){
       <button class="${L?'lnk':'pri'}" data-act="scEditLu" data-e="${esc(e.id)}">${L?'✏️ Modifica formazione':'✏️ Inserisci formazione'}</button></div>`;
     if (locked && L) h += `<span class="mute" style="font-size:13px">🔒 Formazione bloccata (5 ore dopo l'inizio).</span>`;
     h += `</section>`; }
-  // riepilogo per tempo: istogrammi verticali (scelta dell'amministratore, al posto della tabella); 1° T / 2° T / Tot. con i tasti
-  const sh = [1,2,0].includes(S.scSumH) ? S.scSumH : 0, hh = sh || null;
-  const shots = (t,h) => ['on_in','on_out','off_in','off_out','blk','goal'].reduce((n,k)=>n+scCount(A,k,t,h),0);
-  const onT = (t,h) => scCount(A,'on_in',t,h)+scCount(A,'on_out',t,h)+scCount(A,'goal',t,h);
-  const both = (k) => [scCount(A,k,'us',hh), scCount(A,k,'them',hh)];
-  const vsRows = [['Tiri', [shots('us',hh), shots('them',hh)]], ['In porta', [onT('us',hh), onT('them',hh)]], ['Angoli', both('corner')], ['Falli', both('foul')], ['Parate', both('save')]];
-  const usRows = [['Passaggi\nriusciti', [scCount(A,'pass_ok','us',hh)]], ['Passaggi\nerrati', [scCount(A,'pass_ko','us',hh)]], ['Recuperi', [scCount(A,'recov','us',hh)]],
-    ['Palle\nperse', [scCount(A,'lost','us',hh)]], ['Tiri\nda area', [scCount(A,'on_in','us',hh)+scCount(A,'off_in','us',hh)]], ['Tiri fuori\narea', [scCount(A,'on_out','us',hh)+scCount(A,'off_out','us',hh)]]];
-  const pOk = scCount(A,'pass_ok','us',hh), pKo = scCount(A,'pass_ko','us',hh);
-  const scorers = A.filter(a=>a.k==='goal' && a.t==='us'), subs = A.filter(a=>a.k==='sub');
-  h += `<section class="card"><span class="lab">RIEPILOGO</span>
-    <div class="vs-tabs" role="group" aria-label="Tempo">${[[1,'1° T'],[2,'2° T'],[0,'Tot.']].map(([v,l])=>`<button class="${sh===v?'on':''}" aria-pressed="${sh===v}" data-act="scSum" data-h="${v}">${l}</button>`).join('')}</div>
-    <div class="sc-legend"><span><i class="us"></i>${us}</span><span><i class="them"></i>${opp}</span></div>
-    ${colBars(vsRows, [TEAM(), e.opponent||'Avversari'], 110)}
-    <b style="margin-top:6px">${us}</b>${pOk+pKo?`<span class="mute" style="font-size:13px">Passaggi riusciti: ${Math.round(pOk/(pOk+pKo)*100)}%</span>`:''}
-    ${radar2(usRows.map(([l,vs])=>({l, u:vs[0], t:0})), '', '', TEAM(), '', {single:true, big:true, ticks:true})}
-    ${scorers.length?`<div><b>Marcatori</b><div class="sc-log">${scorers.map(a=>`<div><b>${a.h}T ${scMin(a.s)}'</b> ${a.p?esc(nameOf(a.p)):'gol'}${a.k==='goal'&&scGoalNote(a)?' ('+esc(scGoalNote(a))+')':''}</div>`).join('')}</div></div>`:''}
-    ${subs.length?`<div><b>Sostituzioni</b><div class="sc-log">${subs.map(a=>`<div><b>${a.h}T ${scMin(a.s)}'</b> esce ${esc(nameOf(a.o))} · entra ${esc(nameOf(a.p))}</div>`).join('')}</div></div>`:''}
-    ${A.length&&mine?`<button class="lnk" data-act="scReset">Azzera i dati di questa partita</button>`:''}</section>`;
+  h += scSummary(e, A, us, opp, mine);
   h += scMinCard(e, A, d);
   h += scCharts(A, TEAM(), e.opponent || 'Avversari');
   return h;
@@ -805,6 +788,91 @@ function scEnd(x, h){
   if (old) { x.acts = x.acts.filter(a=>a!==old); write(()=>updateDoc(D('scout/'+x.eid), {acts: arrayRemove(old)})); }
   const a = {id:Math.random().toString(36).slice(2,9), k:'end', t:'us', s, h, ts:Date.now()};
   x.acts.push(a); write(()=>setDoc(D('scout/'+x.eid), {acts: arrayUnion(a), updatedAt: Date.now()}, {merge:true}));
+}
+/* ---------- STATISTICHE PARTITE: tutte le partite di cui si è fatto lo scouting (scheda "statistiche").
+   Si apre dallo Scouting ("📂 Statistiche partite") e dall'Archivio. Legge la raccolta scout (iscritti approvati) solo mentre è aperta.
+   Per ogni partita: risultato, riepilogo, cartellini, sostituzioni, minuti giocati, grafici, e i dati grezzi da scaricare
+   (solo CSV per Excel con tutte le azioni: il JSON nell'app è stato tolto, scelta dell'amministratore).
+   La copia completa in JSON, senza nomi, la salva solo il robot nel ramo "storico" del repository (ogni notte). */
+let stSub = null;
+function stWatch(on){
+  if (on && !stSub) stSub = onSnapshot(C('scout'), s=>{ S.scoutAll = Object.fromEntries(s.docs.map(d=>[d.id, d.data()])); if (S.tab==='statistiche') draw(); }, e=>console.error('statistiche', e));
+  if (!on && stSub) { stSub(); stSub = null; }
+}
+const stActs = d => [...((d && d.acts) || [])].sort((a,b)=>(a.h-b.h)||(a.s-b.s)||((a.ts||0)-(b.ts||0)));
+const stPlayed = d => stActs(d).some(a=>!['xi','end'].includes(a.k));
+function stEvent(eid){ return S.events.find(x=>x.id===eid) || {id:eid, type:'partita', opponent:'Avversari'}; }
+function stMatches(){
+  return Object.entries(S.scoutAll||{}).filter(([,d])=>stPlayed(d)).map(([eid,d])=>({eid, d, e:stEvent(eid)})).sort((a,b)=>evT(b.e)-evT(a.e));
+}
+function vStatistiche(){
+  if (!S.scoutAll) return `<h2>Statistiche partite</h2><div class="empty">Caricamento…</div>`;
+  const list = stMatches();
+  if (S.stEid && S.scoutAll[S.stEid]) return vStReport(S.stEid);
+  let h = `<button class="lnk" style="align-self:flex-start" data-act="go" data-t="scouting">‹ Scouting</button><h2>Statistiche partite</h2>`;
+  if (!list.length) return h + `<div class="empty">Qui trovi tutte le partite di cui avete fatto lo scouting. Ancora nessuna.</div>`;
+  h += `<section class="card"><span class="mute" style="font-size:13px">${list.length} ${list.length===1?'partita analizzata':'partite analizzate'}. Tocca una partita per vedere tutte le statistiche.</span>
+</section>`;
+  h += list.map(({eid, d, e})=>{ const A = stActs(d), gu = scCount(A,'goal','us'), gt = scCount(A,'goal','them'), out = gu>gt?'w':gu===gt?'d':'l';
+    const n = A.filter(a=>!['xi','end','sub','mod'].includes(a.k)).length;
+    return `<button class="card st-row" data-act="stOpen" data-e="${esc(eid)}"><span class="st-main"><span class="mute" style="font-size:13px">${esc([e.uisp ? e.uisp+'ª giornata' : '', fmtD(e)].filter(Boolean).join(' · '))}</span>
+      <b class="cond" style="font-size:20px">${esc(evName(e))}</b><span class="mute" style="font-size:13px">${n} azioni segnate</span></span>
+      <span class="lc-res ${out}">${gu}–${gt}</span><span class="lc-go" aria-hidden="true">›</span></button>`; }).join('');
+  return h;
+}
+function vStReport(eid){
+  const d = S.scoutAll[eid], A = stActs(d), e = stEvent(eid), us = esc(TEAM()), opp = esc(short(e.opponent||'Avversari'));
+  const gu = scCount(A,'goal','us'), gt = scCount(A,'goal','them'), dd = {half:d.half||2, base:d.base||0, start:null};
+  let h = `<button class="lnk" style="align-self:flex-start" data-act="stBack">‹ Tutte le partite</button>
+  <section class="card"><span class="mute" style="font-size:13px">${esc([e.uisp ? e.uisp+'ª giornata' : '', fmtD(e,{weekday:'long',day:'numeric',month:'long'}), e.time, e.location].filter(Boolean).join(' · '))}</span>
+    <div class="sc-score"><span>${us}</span><b>${gu} – ${gt}</b><span>${opp}</span></div>
+    <button class="sec" data-act="stDl" data-e="${esc(eid)}">⬇️ File Excel (CSV)</button></section>`;
+  h += scSummary(e, A, us, opp, false);
+  h += scMinCard(e, A, dd);
+  h += scCharts(A, TEAM(), e.opponent || 'Avversari');
+  return h;
+}
+// dati grezzi: CSV (una riga per azione, separatore ";" per Excel in italiano), con i nomi (resta sul telefono di chi scarica)
+const stName = id => id ? nameOf(id) : '';
+// nomi chiari per il file CSV (sui tasti ✓/✗ distinguono riuscito/sbagliato)
+const ST_NAME = {pass_ok:'Passaggio riuscito', pass_ko:'Passaggio sbagliato', cross_ok:'Cross riuscito', cross_ko:'Cross sbagliato', recov:'Palla recuperata', lost:'Palla persa',
+  on_in:'Tiro in porta da area', on_out:'Tiro in porta da fuori area', off_in:'Tiro fuori da area', off_out:'Tiro fuori da fuori area', blk:'Tiro respinto', goal:'Gol',
+  corner:"Calcio d'angolo", foul:'Fallo', yellow:'Giallo', red:'Rosso', save:'Parata', sub:'Sostituzione', mod:'Cambio modulo'};
+function stCsv(eid){
+  const d = S.scoutAll[eid], e = stEvent(eid), HOW = {assist:'su assist', rig:'rigore', pun:'punizione', ang:"calcio d'angolo diretto", pers:'senza assist'};
+  const rows = [['Partita','Data','Tempo','Minuto','Secondi','Squadra','Azione','Giocatore','Assist','Come','Esce','Entra','Modulo']];
+  for (const a of stActs(d)) { if (a.k==='xi') continue;
+    rows.push([evName(e), e.date||'', a.h, scMin(a.s||0), a.s||0, a.t==='us'?TEAM():(e.opponent||'Avversari'), a.k==='end'?(a.h===1?'Fine 1° tempo':'Fine partita'):(ST_NAME[a.k]||(SC_LAB[a.k]||a.k).replace(/^[^\wÀ-ÿ]+/,'')),
+      a.k==='sub'?'':stName(a.p), stName(a.a), HOW[a.g]||'', a.k==='sub'?stName(a.o):'', a.k==='sub'?stName(a.p):'', a.m||'']); }
+  return '﻿' + rows.map(r=>r.map(v=>{ const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"'+t.replace(/"/g,'""')+'"' : t; }).join(';')).join('\r\n');
+}
+function stSave(name, text, type){
+  const url = URL.createObjectURL(new Blob([text], {type})), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+const stFile = eid => { const e = stEvent(eid); return `scouting-${e.date||eid}-${String(e.opponent||eid).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`; };
+// riepilogo di una partita (Scouting e Statistiche partite): us/opp già pronti per l'HTML, mine = chi fa lo scouting (può azzerare)
+function scSummary(e, A, us, opp, mine){
+  // riepilogo per tempo: istogrammi verticali (scelta dell'amministratore, al posto della tabella); 1° T / 2° T / Tot. con i tasti
+  const sh = [1,2,0].includes(S.scSumH) ? S.scSumH : 0, hh = sh || null;
+  const shots = (t,h) => ['on_in','on_out','off_in','off_out','blk','goal'].reduce((n,k)=>n+scCount(A,k,t,h),0);
+  const onT = (t,h) => scCount(A,'on_in',t,h)+scCount(A,'on_out',t,h)+scCount(A,'goal',t,h);
+  const both = (k) => [scCount(A,k,'us',hh), scCount(A,k,'them',hh)];
+  const vsRows = [['Tiri', [shots('us',hh), shots('them',hh)]], ['In porta', [onT('us',hh), onT('them',hh)]], ['Angoli', both('corner')], ['Falli', both('foul')], ['Parate', both('save')]];
+  const usRows = [['Passaggi\nriusciti', [scCount(A,'pass_ok','us',hh)]], ['Passaggi\nerrati', [scCount(A,'pass_ko','us',hh)]], ['Recuperi', [scCount(A,'recov','us',hh)]],
+    ['Palle\nperse', [scCount(A,'lost','us',hh)]], ['Tiri\nda area', [scCount(A,'on_in','us',hh)+scCount(A,'off_in','us',hh)]], ['Tiri fuori\narea', [scCount(A,'on_out','us',hh)+scCount(A,'off_out','us',hh)]]];
+  const pOk = scCount(A,'pass_ok','us',hh), pKo = scCount(A,'pass_ko','us',hh);
+  const scorers = A.filter(a=>a.k==='goal' && a.t==='us'), subs = A.filter(a=>a.k==='sub'), cards = A.filter(a=>a.k==='yellow'||a.k==='red');
+  return `<section class="card"><span class="lab">RIEPILOGO</span>
+    <div class="vs-tabs" role="group" aria-label="Tempo">${[[1,'1° T'],[2,'2° T'],[0,'Tot.']].map(([v,l])=>`<button class="${sh===v?'on':''}" aria-pressed="${sh===v}" data-act="scSum" data-h="${v}">${l}</button>`).join('')}</div>
+    <div class="sc-legend"><span><i class="us"></i>${us}</span><span><i class="them"></i>${opp}</span></div>
+    ${colBars(vsRows, [TEAM(), e.opponent||'Avversari'], 110)}
+    <b style="margin-top:6px">${us}</b>${pOk+pKo?`<span class="mute" style="font-size:13px">Passaggi riusciti: ${Math.round(pOk/(pOk+pKo)*100)}%</span>`:''}
+    ${radar2(usRows.map(([l,vs])=>({l, u:vs[0], t:0})), '', '', TEAM(), '', {single:true, big:true, ticks:true})}
+    ${scorers.length?`<div><b>Marcatori</b><div class="sc-log">${scorers.map(a=>`<div><b>${a.h}T ${scMin(a.s)}'</b> ${a.p?esc(nameOf(a.p)):'gol'}${a.k==='goal'&&scGoalNote(a)?' ('+esc(scGoalNote(a))+')':''}</div>`).join('')}</div></div>`:''}
+    ${cards.length?`<div><b>Cartellini</b><div class="sc-log">${cards.map(a=>`<div><b>${a.h}T ${scMin(a.s)}'</b> ${a.k==='red'?'🟥':'🟨'} ${a.t==='us'?(a.p?esc(nameOf(a.p)):us):opp}</div>`).join('')}</div></div>`:''}
+    ${subs.length?`<div><b>Sostituzioni</b><div class="sc-log">${subs.map(a=>`<div><b>${a.h}T ${scMin(a.s)}'</b> esce ${esc(nameOf(a.o))} · entra ${esc(nameOf(a.p))}</div>`).join('')}</div></div>`:''}
+    ${A.length&&mine?`<button class="lnk" data-act="scReset">Azzera i dati di questa partita</button>`:''}</section>`;
 }
 // come è nato un nostro gol: g = 'assist' | 'rig' | 'pun' | 'ang' (calcio d'angolo diretto) | 'pers' (nessun assist)
 const SC_HOW = [['assist','👟 Su assist'],['rig','Su rigore'],['pun','Su calcio di punizione'],['ang','Da calcio d\'angolo diretto'],['pers','Senza assist']];
@@ -1072,6 +1140,7 @@ function vLogin(){
 }
 function draw(){
   liveWatch((S.phase==='login' && S.guest) || (S.phase==='app' && S.tab==='live'));
+  stWatch(S.phase==='app' && ['statistiche','archivio'].includes(S.tab) && canScout());   // anche in Archivio: link alle statistiche delle partite analizzate
   if (S.phase==='login' && S.guest) { $('#root').innerHTML = vGuest(); return; }
   if (S.phase==='login') { $('#root').innerHTML = vLogin(); return; }
   if (S.phase==='loading') { $('#root').innerHTML = `<div class="login"><img src="icons/logo-256.png" alt="Logo The Rimineser F.P." width="220" height="220"><p>Caricamento…</p></div>`; return; }
@@ -1087,13 +1156,13 @@ function draw(){
   document.querySelectorAll('#tabs button, .top .ib').forEach(b=>b.classList.toggle('on', b.dataset.t===S.tab));
   watchPresence(S.tab==='rosa');
   const scBtn = document.querySelector('#tabs [data-t=scouting]'); if (scBtn) scBtn.hidden = !canScout();
-  if (S.tab==='scouting' && !canScout()) S.tab = 'home';
+  if ((S.tab==='scouting' || S.tab==='statistiche') && !canScout()) S.tab = 'home';
   if (S.tab!=='scouting' && S.tab!=='formazione' && scSub) { scSub(); scSub = null; scSubEid = ''; S.scout = null; }
   let h = '';
   if (!['posts','events','players','rsvp','votes'].every(k=>S.loaded.has(k)) && !S.slow) h = `<div class="empty">Caricamento…</div>`;
   else {
     if (S.slow) h += `<div class="card" role="status" style="background:var(--maybg)">Connessione lenta o assente: i dati potrebbero non essere aggiornati.</div>`;
-    h += ({home:vHome,presenze:vPresenze,formazione:vFormazione,calendario:vCalendario,campionato:vCampionato,archivio:vArchivio,rosa:vRosa,impostazioni:vImpostazioni,scouting:vScouting,live:vLive}[S.tab]||vHome)();
+    h += ({home:vHome,presenze:vPresenze,formazione:vFormazione,calendario:vCalendario,campionato:vCampionato,archivio:vArchivio,rosa:vRosa,impostazioni:vImpostazioni,scouting:vScouting,live:vLive,statistiche:vStatistiche}[S.tab]||vHome)();
   }
   $('#app').innerHTML = h;
   notifAnswer();
@@ -1138,7 +1207,8 @@ async function setRsvp(id, eid, v){
 }
 function confirm2(b){ if (b.dataset.c) return true; b.dataset.c='1'; const t=b.textContent; b.textContent='Conferma?'; setTimeout(()=>{ if (b.isConnected){ delete b.dataset.c; b.textContent=t; } },3000); return false; }
 const ACT = {
-  go: d => { S.tab = d.t; history.replaceState(null,'','#'+d.t); draw(); scrollTo(0,0); },
+  go: d => { if (d.t==='statistiche' && !d.e) S.stEid = null;   // dal menu: elenco delle partite
+    S.tab = d.t; history.replaceState(null,'','#'+d.t); draw(); scrollTo(0,0); },
   close: () => closeSheet(),
   lmode: d => { S.login = d.m; draw(); },
   guestOn: () => { S.guest = true; history.replaceState(null,'','#live'); draw(); scrollTo(0,0); },
@@ -1165,6 +1235,10 @@ const ACT = {
       await write(()=>updateDoc(D('scout/'+x.eid), {acts: arrayRemove(a)})); await write(()=>updateDoc(D('scout/'+x.eid), {acts: arrayUnion(b)})); id = b.id; }
     if (d.f==='p' && a.k==='goal') scAskHow(x.acts.findIndex(z=>z.id===id)); },
   vsStats: d => vsStatsSheet(d.e),
+  stOpen: d => { S.stEid = d.e; draw(); scrollTo(0,0); },
+  stGo: d => { S.stEid = d.e; ACT.go({t:'statistiche', e:d.e}); },
+  stBack: () => { S.stEid = null; draw(); scrollTo(0,0); },
+  stDl: d => { if (!S.scoutAll || !S.scoutAll[d.e]) return; stSave(stFile(d.e)+'.csv', stCsv(d.e), 'text/csv;charset=utf-8'); toast('File scaricato'); },
   scSum: d => { S.scSumH = +d.h; draw(); },
   scTip: d => { const el = document.getElementById('scTip'); if (el) el.textContent = d.tip; },
   scEditLu: d => { if (!scMine(S.scout) && !canLineup()) return; S.fe = d.e; S.draft = null; S.tab = 'formazione'; history.replaceState(null,'','#formazione'); draw(); scrollTo(0,0); },
@@ -1298,5 +1372,5 @@ addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt = e;
 const fromHash = () => { const h=location.hash.slice(1);
   // dalla notifica di un nuovo evento: #r=<evento>&v=si|no (tasto) oppure #ev=<evento> (tocco sul testo)
   if (/^(r|ev)=/.test(h)) { const q = new URLSearchParams(h); S.fromNotif = {e:q.get('r')||q.get('ev'), v:['si','no'].includes(q.get('v'))?q.get('v'):''}; S.tab = 'presenze'; history.replaceState(null,'','#presenze'); if (S.phase==='app') draw(); return; } if (h==='live' && S.phase!=='app') { S.guest = true; draw(); }   // link #live: diretta anche senza account
-  if (['home','presenze','formazione','calendario','campionato','archivio','rosa','impostazioni','scouting','live'].includes(h)) { S.tab=h; if (S.phase==='app') draw(); } };
+  if (['home','presenze','formazione','calendario','campionato','archivio','rosa','impostazioni','scouting','live','statistiche'].includes(h)) { S.tab=h; if (S.phase==='app') draw(); } };
 addEventListener('hashchange', fromHash); fromHash();

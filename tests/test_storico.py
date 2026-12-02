@@ -29,7 +29,10 @@ n = write(res, d)
 testo = ''.join(open(os.path.join(r, f)).read() for r, _, fs in os.walk(d) for f in fs)
 ok = []
 def check(nome, cond): ok.append(cond); print(('  OK  ' if cond else 'ERRORE ') + nome)
-check('partite UISP fino a oggi + scouting di evento cancellato', set(res['partite']) == {'uisp-1', 'uisp-2', 'uisp-3', 'uisp-4', 'uisp-5', 'cancellata'} and n == 6)
+# atteso calcolato dal calendario UISP vero (cresce a ogni comunicato): nostre partite giocate o con data fino a "oggi" (18/11), più lo scouting dell'evento cancellato
+US = 'The Rimineser F.P.'
+attese = {'uisp-%d' % r['n'] for r in L['rounds'] for m in r['matches'] if US in (m['home'], m['away']) and (m.get('hg') is not None or (m.get('date') or '9999') <= '2026-11-18')} | {'cancellata'}
+check('partite UISP giocate o fino a oggi + scouting di evento cancellato', set(res['partite']) == attese and n == len(attese) and {'uisp-1', 'uisp-5'} <= attese)
 u1 = res['partite']['uisp-1']['evento']
 check('1ª giornata senza data col Vergiano, 5-1', u1.get('opponent') == 'Vergiano Calcio' and u1.get('result') == '5-1' and u1['giornata'] == 1)
 u2 = res['partite']['uisp-2']['evento']
