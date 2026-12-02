@@ -2,9 +2,12 @@
  "evento": {
   "date": "2026-11-26",
   "giornata": 6,
+  "gol_fatti": 2,
+  "gol_subiti": 5,
   "home": true,
   "location": "Campo Riccione",
   "opponent": "Quei Bravi Ragazzi",
+  "result": "2-5",
   "time": "21:00",
   "type": "partita"
  },
