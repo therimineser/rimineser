@@ -792,7 +792,8 @@ function scEnd(x, h){
 /* ---------- STATISTICHE PARTITE: tutte le partite di cui si è fatto lo scouting (scheda "statistiche").
    Si apre dallo Scouting ("📂 Statistiche partite") e dall'Archivio. Legge la raccolta scout (iscritti approvati) solo mentre è aperta.
    Per ogni partita: risultato, riepilogo, cartellini, sostituzioni, minuti giocati, grafici, e i dati grezzi da scaricare
-   (CSV per Excel con tutte le azioni; JSON completo). La copia di sicurezza senza nomi è nel ramo "storico" del repository (ogni notte). */
+   (solo CSV per Excel con tutte le azioni: il JSON nell'app è stato tolto, scelta dell'amministratore).
+   La copia completa in JSON, senza nomi, la salva solo il robot nel ramo "storico" del repository (ogni notte). */
 let stSub = null;
 function stWatch(on){
   if (on && !stSub) stSub = onSnapshot(C('scout'), s=>{ S.scoutAll = Object.fromEntries(s.docs.map(d=>[d.id, d.data()])); if (S.tab==='statistiche') draw(); }, e=>console.error('statistiche', e));
@@ -811,7 +812,7 @@ function vStatistiche(){
   let h = `<button class="lnk" style="align-self:flex-start" data-act="go" data-t="scouting">‹ Scouting</button><h2>Statistiche partite</h2>`;
   if (!list.length) return h + `<div class="empty">Qui trovi tutte le partite di cui avete fatto lo scouting. Ancora nessuna.</div>`;
   h += `<section class="card"><span class="mute" style="font-size:13px">${list.length} ${list.length===1?'partita analizzata':'partite analizzate'}. Tocca una partita per vedere tutte le statistiche.</span>
-    <button class="sec" data-act="stDlAll">⬇️ Scarica tutti i dati (JSON)</button></section>`;
+</section>`;
   h += list.map(({eid, d, e})=>{ const A = stActs(d), gu = scCount(A,'goal','us'), gt = scCount(A,'goal','them'), out = gu>gt?'w':gu===gt?'d':'l';
     const n = A.filter(a=>!['xi','end','sub','mod'].includes(a.k)).length;
     return `<button class="card st-row" data-act="stOpen" data-e="${esc(eid)}"><span class="st-main"><span class="mute" style="font-size:13px">${esc([e.uisp ? e.uisp+'ª giornata' : '', fmtD(e)].filter(Boolean).join(' · '))}</span>
@@ -825,13 +826,13 @@ function vStReport(eid){
   let h = `<button class="lnk" style="align-self:flex-start" data-act="stBack">‹ Tutte le partite</button>
   <section class="card"><span class="mute" style="font-size:13px">${esc([e.uisp ? e.uisp+'ª giornata' : '', fmtD(e,{weekday:'long',day:'numeric',month:'long'}), e.time, e.location].filter(Boolean).join(' · '))}</span>
     <div class="sc-score"><span>${us}</span><b>${gu} – ${gt}</b><span>${opp}</span></div>
-    <div class="btns"><button class="sec" style="flex:1" data-act="stDl" data-e="${esc(eid)}" data-f="csv">⬇️ File Excel (CSV)</button><button class="sec" style="flex:1" data-act="stDl" data-e="${esc(eid)}" data-f="json">⬇️ File completo (JSON)</button></div></section>`;
+    <button class="sec" data-act="stDl" data-e="${esc(eid)}">⬇️ File Excel (CSV)</button></section>`;
   h += scSummary(e, A, us, opp, false);
   h += scMinCard(e, A, dd);
   h += scCharts(A, TEAM(), e.opponent || 'Avversari');
   return h;
 }
-// dati grezzi: CSV (una riga per azione, separatore ";" per Excel in italiano) e JSON completo con i nomi (resta sul telefono di chi scarica)
+// dati grezzi: CSV (una riga per azione, separatore ";" per Excel in italiano), con i nomi (resta sul telefono di chi scarica)
 const stName = id => id ? nameOf(id) : '';
 // nomi chiari per il file CSV (sui tasti ✓/✗ distinguono riuscito/sbagliato)
 const ST_NAME = {pass_ok:'Passaggio riuscito', pass_ko:'Passaggio sbagliato', cross_ok:'Cross riuscito', cross_ko:'Cross sbagliato', recov:'Palla recuperata', lost:'Palla persa',
@@ -844,16 +845,6 @@ function stCsv(eid){
     rows.push([evName(e), e.date||'', a.h, scMin(a.s||0), a.s||0, a.t==='us'?TEAM():(e.opponent||'Avversari'), a.k==='end'?(a.h===1?'Fine 1° tempo':'Fine partita'):(ST_NAME[a.k]||(SC_LAB[a.k]||a.k).replace(/^[^\wÀ-ÿ]+/,'')),
       a.k==='sub'?'':stName(a.p), stName(a.a), HOW[a.g]||'', a.k==='sub'?stName(a.o):'', a.k==='sub'?stName(a.p):'', a.m||'']); }
   return '﻿' + rows.map(r=>r.map(v=>{ const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"'+t.replace(/"/g,'""')+'"' : t; }).join(';')).join('\r\n');
-}
-function stJson(eid){
-  const d = S.scoutAll[eid], e = stEvent(eid), ids = new Set();
-  stActs(d).forEach(a=>['p','a','o'].forEach(k=>a[k] && ids.add(a[k]))); getLus(e).forEach(l=>[...(l.slots||[]), ...(l.bench||[])].forEach(x=>x && ids.add(x)));
-  const M = scMinutes(e, stActs(d), {half:d.half||2, base:d.base||0, start:null});
-  return {partita:{id:eid, giornata:e.uisp||null, avversario:e.opponent||'', data:e.date||'', ora:e.time||'', campo:e.location||''},
-    risultato:{[TEAM()]:scCount(stActs(d),'goal','us'), [e.opponent||'Avversari']:scCount(stActs(d),'goal','them')},
-    giocatori:Object.fromEntries([...ids].map(id=>[id, {nome:nameOf(id), numero:S.players[id]?.number||''}])),
-    formazioni:getLus(e), azioni:stActs(d).map(({id,k,t,h,s,ts,p,a,g,o,m,pm,sl,b})=>({id,k,t,h,s,ts,p,a,g,o,m,pm,sl,b})),
-    minuti:Object.fromEntries(Object.entries(M).map(([id,m])=>[id, {nome:nameOf(id), secondi:m.sec, minuti:Math.round(m.sec/60), titolare:m.xi, in_campo:m.on.map(([h,a,b])=>({tempo:h, da:a, a:b}))}]))};
 }
 function stSave(name, text, type){
   const url = URL.createObjectURL(new Blob([text], {type})), a = document.createElement('a');
@@ -1247,11 +1238,7 @@ const ACT = {
   stOpen: d => { S.stEid = d.e; draw(); scrollTo(0,0); },
   stGo: d => { S.stEid = d.e; ACT.go({t:'statistiche', e:d.e}); },
   stBack: () => { S.stEid = null; draw(); scrollTo(0,0); },
-  stDl: d => { if (!S.scoutAll || !S.scoutAll[d.e]) return;
-    if (d.f==='csv') stSave(stFile(d.e)+'.csv', stCsv(d.e), 'text/csv;charset=utf-8');
-    else stSave(stFile(d.e)+'.json', JSON.stringify(stJson(d.e), null, 1), 'application/json');
-    toast('File scaricato'); },
-  stDlAll: () => { const all = stMatches().map(({eid})=>stJson(eid)); stSave(`scouting-tutte-le-partite-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(all, null, 1), 'application/json'); toast(`Scaricate ${all.length} partite`); },
+  stDl: d => { if (!S.scoutAll || !S.scoutAll[d.e]) return; stSave(stFile(d.e)+'.csv', stCsv(d.e), 'text/csv;charset=utf-8'); toast('File scaricato'); },
   scSum: d => { S.scSumH = +d.h; draw(); },
   scTip: d => { const el = document.getElementById('scTip'); if (el) el.textContent = d.tip; },
   scEditLu: d => { if (!scMine(S.scout) && !canLineup()) return; S.fe = d.e; S.draft = null; S.tab = 'formazione'; history.replaceState(null,'','#formazione'); draw(); scrollTo(0,0); },
