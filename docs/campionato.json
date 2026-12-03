@@ -1163,6 +1163,128 @@
    "rest": "Barrumba Calcio Rimini"
   }
  ],
+ "processed": [
+  "Calcio a 7 _ giornata 1 _ N. 2 del 23-10-26 - gg 1.pdf",
+  "Calcio a 7 _ giornata 2 _ N. 3 del 30-10-26 - gg 2.pdf",
+  "Calcio a 7 _ giornata 3 _ N. 4 del 06-11-26 - gg 3.pdf",
+  "Calcio a 7 _ giornata 4 _ N. 5 del 13-11-26 - gg 4.pdf",
+  "Calcio a 7 _ giornata 5 _ N. 6 del 20-11-26 - gg 5.pdf",
+  "Calcio a 7 _ giornata 6 _ N. 7 del 27-11-26 - gg 6.pdf"
+ ],
+ "cards": {
+  "Nelson's": {
+   "amm": 4,
+   "esp": 1,
+   "diff": 0
+  },
+  "Tinto Team": {
+   "amm": 4,
+   "esp": 1,
+   "diff": 1
+  },
+  "Post Meridian FC": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 0
+  },
+  "Siamo Questi": {
+   "amm": 2,
+   "esp": 1,
+   "diff": 0
+  },
+  "Barrumba Calcio Rimini": {
+   "amm": 3,
+   "esp": 0,
+   "diff": 5
+  },
+  "Manicommio F.C.": {
+   "amm": 1,
+   "esp": 0,
+   "diff": 0
+  },
+  "Casa Beach 27 Riccione": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 0
+  },
+  "Riccione's Brothers FC": {
+   "amm": 5,
+   "esp": 0,
+   "diff": 1
+  },
+  "Apay Ewallet Team": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 0
+  },
+  "AC Ciechi": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 0
+  },
+  "Vibes Viserbella": {
+   "amm": 4,
+   "esp": 0,
+   "diff": 0
+  },
+  "Quei Bravi Ragazzi": {
+   "amm": 4,
+   "esp": 0,
+   "diff": 1
+  },
+  "Flamingo FC": {
+   "amm": 2,
+   "esp": 1,
+   "diff": 0
+  },
+  "Los Diez": {
+   "amm": 3,
+   "esp": 0,
+   "diff": 0
+  },
+  "A.C. Arzon": {
+   "amm": 1,
+   "esp": 2,
+   "diff": 0
+  },
+  "The Rimineser F.P.": {
+   "amm": 5,
+   "esp": 0,
+   "diff": 2
+  },
+  "Oasi del Mare": {
+   "amm": 2,
+   "esp": 1,
+   "diff": 1
+  },
+  "Colorimini FC": {
+   "amm": 1,
+   "esp": 0,
+   "diff": 2
+  },
+  "Anfiteatro FC": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 1
+  },
+  "Ziba's FC": {
+   "amm": 1,
+   "esp": 0,
+   "diff": 0
+  },
+  "Rose and Crown": {
+   "amm": 2,
+   "esp": 0,
+   "diff": 0
+  }
+ },
+ "calendar": {
+  "file": "calendario 1-9 GG-1.pdf",
+  "at": 1795559443897,
+  "matches": 99,
+  "ours": 9
+ },
+ "reader": 2,
  "scorers": [
   {
    "name": "Klyvchuk Denys",
@@ -1175,6 +1297,11 @@
    "goals": 13
   },
   {
+   "name": "Billi Matteo",
+   "team": "AC Ciechi",
+   "goals": 12
+  },
+  {
    "name": "Lasagni Edoardo",
    "team": "Oasi del Mare",
    "goals": 12
@@ -1182,31 +1309,6 @@
   {
    "name": "Ugolini Luca",
    "team": "Flamingo FC",
-   "goals": 10
-  },
-  {
-   "name": "Kopliku Melko",
-   "team": "Quei Bravi Ragazzi",
-   "goals": 10
-  },
-  {
-   "name": "Montironi Luca",
-   "team": "Tinto Team",
-   "goals": 10
-  },
-  {
-   "name": "Foscoli Nicola",
-   "team": "A.C. Arzon",
-   "goals": 10
-  },
-  {
-   "name": "Galli Elia",
-   "team": "A.C. Arzon",
-   "goals": 10
-  },
-  {
-   "name": "Billi Matteo",
-   "team": "AC Ciechi",
    "goals": 10
   },
   {
@@ -1232,6 +1334,11 @@
   {
    "name": "Baronio Alessandro",
    "team": "Tinto Team",
+   "goals": 7
+  },
+  {
+   "name": "Mani Xheladin",
+   "team": "Oasi del Mare",
    "goals": 7
   },
   {
@@ -1290,6 +1397,11 @@
    "goals": 5
   },
   {
+   "name": "Marigliano Kevin",
+   "team": "Barrumba Calcio Rimini",
+   "goals": 4
+  },
+  {
    "name": "Brighi Matteo",
    "team": "Barrumba Calcio Rimini",
    "goals": 4
@@ -1307,16 +1419,6 @@
   {
    "name": "Rojas Saravia Walter Jair",
    "team": "Anfiteatro FC",
-   "goals": 4
-  },
-  {
-   "name": "Mani Xheladin",
-   "team": "Oasi del Mare",
-   "goals": 4
-  },
-  {
-   "name": "Marigliano Kevin",
-   "team": "Barrumba Calcio Rimini",
    "goals": 4
   },
   {
@@ -1369,14 +1471,6 @@
    "team": "Riccione's Brothers FC",
    "goals": 4
   }
- ],
- "processed": [
-  "Calcio a 7 _ giornata 1 _ N. 2 del 23-10-26 - gg 1.pdf",
-  "Calcio a 7 _ giornata 2 _ N. 3 del 30-10-26 - gg 2.pdf",
-  "Calcio a 7 _ giornata 3 _ N. 4 del 06-11-26 - gg 3.pdf",
-  "Calcio a 7 _ giornata 4 _ N. 5 del 13-11-26 - gg 4.pdf",
-  "Calcio a 7 _ giornata 5 _ N. 6 del 20-11-26 - gg 5.pdf",
-  "Calcio a 7 _ giornata 6 _ N. 7 del 27-11-26 - gg 6.pdf"
  ],
  "discipline": {
   "ammonizioni": [
@@ -1463,6 +1557,11 @@
     "note": ""
    },
    {
+    "name": "Kopliku Melko",
+    "team": "Quei Bravi Ragazzi",
+    "note": ""
+   },
+   {
     "name": "D'Agostino Matteo",
     "team": "Anfiteatro FC",
     "note": ""
@@ -1483,119 +1582,22 @@
     "note": ""
    }
   ],
-  "squalifiche": []
- },
- "cards": {
-  "Nelson's": {
-   "amm": 4,
-   "esp": 0,
-   "diff": 0
-  },
-  "Tinto Team": {
-   "amm": 4,
-   "esp": 0,
-   "diff": 1
-  },
-  "Post Meridian FC": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "Siamo Questi": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "Barrumba Calcio Rimini": {
-   "amm": 3,
-   "esp": 0,
-   "diff": 5
-  },
-  "Manicommio F.C.": {
-   "amm": 1,
-   "esp": 0,
-   "diff": 0
-  },
-  "Casa Beach 27 Riccione": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "Riccione's Brothers FC": {
-   "amm": 5,
-   "esp": 0,
-   "diff": 1
-  },
-  "Apay Ewallet Team": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "AC Ciechi": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "Vibes Viserbella": {
-   "amm": 4,
-   "esp": 0,
-   "diff": 0
-  },
-  "Quei Bravi Ragazzi": {
-   "amm": 4,
-   "esp": 0,
-   "diff": 0
-  },
-  "Flamingo FC": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  },
-  "Los Diez": {
-   "amm": 3,
-   "esp": 0,
-   "diff": 0
-  },
-  "A.C. Arzon": {
-   "amm": 1,
-   "esp": 0,
-   "diff": 0
-  },
-  "The Rimineser F.P.": {
-   "amm": 5,
-   "esp": 0,
-   "diff": 2
-  },
-  "Oasi del Mare": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 1
-  },
-  "Colorimini FC": {
-   "amm": 1,
-   "esp": 0,
-   "diff": 2
-  },
-  "Anfiteatro FC": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 1
-  },
-  "Ziba's FC": {
-   "amm": 1,
-   "esp": 0,
-   "diff": 0
-  },
-  "Rose and Crown": {
-   "amm": 2,
-   "esp": 0,
-   "diff": 0
-  }
- },
- "calendar": {
-  "file": "calendario 1-9 GG-1.pdf",
-  "at": 1795559443897,
-  "matches": 99,
-  "ours": 9
+  "squalifiche": [
+   {
+    "name": "Montironi Luca",
+    "team": "Tinto Team",
+    "note": "2 giornate"
+   },
+   {
+    "name": "Foscoli Nicola",
+    "team": "A.C. Arzon",
+    "note": "1 giornata"
+   },
+   {
+    "name": "Galli Elia",
+    "team": "A.C. Arzon",
+    "note": "1 giornata"
+   }
+  ]
  }
 }
