@@ -328,7 +328,11 @@ def parse_people(lines, teams):
 
 
 def parse_scorers(lines, teams):
-    out, goals = [], None
+    """Marcatori. Una riga con testo dopo la squadra (es. "2 giornate") NON è un marcatore: vuol dire che
+    l'estrazione del PDF ha mescolato le colonne (squalifiche finite tra i marcatori); la si scarta e si conta in
+    scorers_bad, così process() preferisce un'altra estrazione del testo (dic 2026: pypdf metteva le squalifiche
+    sotto "10 GOL" e spostava gli altri marcatori)."""
+    out, goals, bad = [], None, 0
     for ln in lines:
         m = re.match(r'^(\d{1,3})\s*GOL', ln)
         if m:
@@ -337,8 +341,11 @@ def parse_scorers(lines, teams):
         if goals is None:
             continue
         for p in parse_people([ln], teams):
+            if p['note']:
+                bad += 1
+                continue
             out.append({'name': p['name'], 'team': p['team'], 'goals': goals})
-    return out
+    return out, bad
 
 
 def parse_discipline(lines, teams):
@@ -371,13 +378,16 @@ def parse(text, name, prev_teams):
     results, rests1 = parse_results(sec.get('RISULTATI', []), teams, default_n)
     nxt = default_n + 1 if default_n else 0
     fixtures, rests2 = parse_fixtures(sec.get('PROSSIMO', []), teams, nxt, ref)
+    sc = parse_scorers(sec.get('MARCATORI', []), teams)
     return {'date': ref.isoformat(), 'standings': standings, 'results': results, 'fixtures': fixtures,
-            'rests': {**rests1, **rests2}, 'scorers': parse_scorers(sec.get('MARCATORI', []), teams),
+            'rests': {**rests1, **rests2}, 'scorers': sc[0], 'scorers_bad': sc[1],
             'discipline': parse_discipline(sec.get('DISCIPLINA', []), teams)}
 
 
 def quality(p):
-    return len(p['results']) * 2 + len(p['fixtures']) * 2 + (10 if p['standings'] else 0) + min(len(p['scorers']), 5)
+    # colonne mescolate nei marcatori = estrazione peggiore (pesa più dei 5 punti dei marcatori)
+    return (len(p['results']) * 2 + len(p['fixtures']) * 2 + (10 if p['standings'] else 0) + min(len(p['scorers']), 5)
+            - 6 * p.get('scorers_bad', 0))
 
 
 # ---------------------------------------------------------------- unione
@@ -454,12 +464,24 @@ def process(data, text_variants, name):
     return True
 
 
+# Versione del lettore: se in campionato.json è più vecchia, il robot rilegge da capo TUTTI i comunicati
+# (marcatori, provvedimenti e cartellini cumulati ricalcolati). 2 = dic 2026, marcatori mescolati con le squalifiche.
+READER = 2
+
+
 def main():
     with open(JSON_PATH, encoding='utf-8') as f:
         data = json.load(f)
     before = json.dumps(data, sort_keys=True)
     data.setdefault('processed', [])
     data.setdefault('rounds', [])
+    if data.get('reader', 1) < READER and '--text' not in sys.argv:
+        log('Lettore aggiornato: rileggo tutti i comunicati')
+        data['processed'], data['cards'] = [], {}
+        data.pop('scorers', None)
+        data.pop('discipline', None)
+        if '--check' not in sys.argv:
+            data['reader'] = READER
     if '--check' in sys.argv:
         # controllo rapido: c'è un comunicato non ancora letto? (scrive new=true/false per GitHub Actions)
         new = [u for u, d in discover() if file_name(u) not in data['processed']]
