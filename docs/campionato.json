@@ -3,30 +3,52 @@
  "org": "UISP Rimini",
  "season": "2026/2027",
  "team": "The Rimineser F.P.",
- "updated": "2026-11-27",
+ "updated": "2026-12-04",
  "source": "https://www.uisp.it/rimini/pagina/uisp-rimini-20252026",
  "standings": [
   {
-   "team": "AC Ciechi",
-   "pt": 18,
-   "g": 6,
-   "v": 6,
+   "team": "Barrumba Calcio Rimini",
+   "pt": 21,
+   "g": 7,
+   "v": 7,
    "n": 0,
    "p": 0,
-   "gf": 40,
-   "gs": 6,
+   "gf": 34,
+   "gs": 21,
+   "cd": 4
+  },
+  {
+   "team": "AC Ciechi",
+   "pt": 18,
+   "g": 7,
+   "v": 6,
+   "n": 0,
+   "p": 1,
+   "gf": 41,
+   "gs": 9,
    "cd": 2
   },
   {
-   "team": "Barrumba Calcio Rimini",
+   "team": "Oasi del Mare",
    "pt": 18,
-   "g": 6,
+   "g": 7,
    "v": 6,
    "n": 0,
+   "p": 1,
+   "gf": 50,
+   "gs": 25,
+   "cd": 6
+  },
+  {
+   "team": "Tinto Team",
+   "pt": 16,
+   "g": 6,
+   "v": 5,
+   "n": 1,
    "p": 0,
-   "gf": 29,
-   "gs": 18,
-   "cd": 4
+   "gf": 26,
+   "gs": 16,
+   "cd": 11
   },
   {
    "team": "Rose and Crown",
@@ -40,223 +62,201 @@
    "cd": 2
   },
   {
-   "team": "Oasi del Mare",
-   "pt": 15,
-   "g": 6,
-   "v": 5,
-   "n": 0,
-   "p": 1,
-   "gf": 35,
-   "gs": 20,
-   "cd": 6
-  },
-  {
-   "team": "Tinto Team",
-   "pt": 15,
-   "g": 5,
-   "v": 5,
-   "n": 0,
-   "p": 0,
-   "gf": 22,
-   "gs": 12,
-   "cd": 11
-  },
-  {
    "team": "Riccione's Brothers FC",
-   "pt": 12,
-   "g": 6,
-   "v": 4,
+   "pt": 15,
+   "g": 7,
+   "v": 5,
    "n": 0,
    "p": 2,
-   "gf": 31,
-   "gs": 19,
-   "cd": 6
+   "gf": 35,
+   "gs": 21,
+   "cd": 9
   },
   {
    "team": "The Rimineser F.P.",
-   "pt": 12,
-   "g": 6,
-   "v": 4,
+   "pt": 15,
+   "g": 7,
+   "v": 5,
    "n": 0,
    "p": 2,
-   "gf": 24,
-   "gs": 16,
+   "gf": 30,
+   "gs": 17,
    "cd": 6
   },
   {
    "team": "Quei Bravi Ragazzi",
-   "pt": 10,
-   "g": 5,
-   "v": 3,
+   "pt": 13,
+   "g": 6,
+   "v": 4,
    "n": 1,
    "p": 1,
-   "gf": 24,
+   "gf": 38,
    "gs": 11,
    "cd": 5
+  },
+  {
+   "team": "Apay Ewallet Team",
+   "pt": 12,
+   "g": 6,
+   "v": 4,
+   "n": 0,
+   "p": 2,
+   "gf": 22,
+   "gs": 19,
+   "cd": 3
+  },
+  {
+   "team": "Vibes Viserbella",
+   "pt": 10,
+   "g": 6,
+   "v": 3,
+   "n": 1,
+   "p": 2,
+   "gf": 19,
+   "gs": 12,
+   "cd": 5
+  },
+  {
+   "team": "A.C. Arzon",
+   "pt": 10,
+   "g": 7,
+   "v": 3,
+   "n": 1,
+   "p": 3,
+   "gf": 27,
+   "gs": 15,
+   "cd": 7
   },
   {
    "team": "Los Diez",
    "pt": 9,
-   "g": 6,
+   "g": 7,
    "v": 3,
    "n": 0,
-   "p": 3,
-   "gf": 17,
-   "gs": 17,
-   "cd": 3
+   "p": 4,
+   "gf": 19,
+   "gs": 21,
+   "cd": 6
   },
   {
    "team": "Manicommio F.C.",
    "pt": 9,
-   "g": 5,
-   "v": 3,
-   "n": 0,
-   "p": 2,
-   "gf": 15,
-   "gs": 14,
-   "cd": 1
-  },
-  {
-   "team": "Apay Ewallet Team",
-   "pt": 9,
-   "g": 5,
-   "v": 3,
-   "n": 0,
-   "p": 2,
-   "gf": 14,
-   "gs": 16,
-   "cd": 2
-  },
-  {
-   "team": "Vibes Viserbella",
-   "pt": 7,
-   "g": 5,
-   "v": 2,
-   "n": 1,
-   "p": 2,
-   "gf": 16,
-   "gs": 11,
-   "cd": 4
-  },
-  {
-   "team": "A.C. Arzon",
-   "pt": 7,
    "g": 6,
-   "v": 2,
-   "n": 1,
+   "v": 3,
+   "n": 0,
    "p": 3,
-   "gf": 18,
-   "gs": 13,
-   "cd": 7
+   "gf": 16,
+   "gs": 20,
+   "cd": 1
   },
   {
    "team": "Casa Beach 27 Riccione",
    "pt": 7,
-   "g": 6,
+   "g": 7,
    "v": 2,
    "n": 1,
-   "p": 3,
-   "gf": 16,
-   "gs": 22,
+   "p": 4,
+   "gf": 21,
+   "gs": 37,
    "cd": 2
   },
   {
-   "team": "Siamo Questi",
-   "pt": 6,
-   "g": 6,
+   "team": "Anfiteatro FC",
+   "pt": 7,
+   "g": 7,
    "v": 2,
-   "n": 0,
+   "n": 1,
    "p": 4,
-   "gf": 11,
-   "gs": 17,
-   "cd": 5
+   "gf": 25,
+   "gs": 42,
+   "cd": 3
   },
   {
    "team": "Tiki FC",
    "pt": 6,
-   "g": 6,
+   "g": 7,
    "v": 2,
    "n": 0,
-   "p": 4,
-   "gf": 23,
-   "gs": 29,
-   "cd": 0
+   "p": 5,
+   "gf": 26,
+   "gs": 33,
+   "cd": 1
   },
   {
-   "team": "Anfiteatro FC",
+   "team": "Siamo Questi",
    "pt": 6,
-   "g": 6,
+   "g": 7,
    "v": 2,
    "n": 0,
-   "p": 4,
-   "gf": 21,
-   "gs": 38,
-   "cd": 3
+   "p": 5,
+   "gf": 14,
+   "gs": 22,
+   "cd": 5
   },
   {
    "team": "Post Meridian FC",
    "pt": 6,
-   "g": 6,
+   "g": 7,
    "v": 2,
    "n": 0,
-   "p": 4,
+   "p": 5,
    "gf": 13,
-   "gs": 27,
+   "gs": 41,
    "cd": 2
+  },
+  {
+   "team": "Nelson's",
+   "pt": 6,
+   "g": 7,
+   "v": 2,
+   "n": 0,
+   "p": 5,
+   "gf": 12,
+   "gs": 18,
+   "cd": 7
   },
   {
    "team": "Flamingo FC",
    "pt": 3,
-   "g": 6,
+   "g": 7,
    "v": 1,
    "n": 0,
-   "p": 5,
-   "gf": 23,
-   "gs": 30,
-   "cd": 5
-  },
-  {
-   "team": "Nelson's",
-   "pt": 3,
-   "g": 6,
-   "v": 1,
-   "n": 0,
-   "p": 5,
-   "gf": 7,
-   "gs": 16,
+   "p": 6,
+   "gf": 26,
+   "gs": 38,
    "cd": 7
   },
   {
    "team": "Colorimini FC",
    "pt": 3,
-   "g": 5,
+   "g": 7,
    "v": 1,
    "n": 0,
-   "p": 4,
-   "gf": 11,
-   "gs": 36,
+   "p": 5,
+   "gf": 13,
+   "gs": 45,
    "cd": 2
   },
   {
    "team": "Ziba's FC",
-   "pt": 0,
-   "g": 6,
-   "v": 0,
+   "pt": 3,
+   "g": 7,
+   "v": 1,
    "n": 0,
    "p": 6,
-   "gf": 17,
-   "gs": 40,
+   "gf": 21,
+   "gs": 43,
    "cd": 1
   },
   {
    "team": "Vergiano Calcio",
    "pt": 0,
-   "g": 6,
+   "g": 7,
    "v": 0,
    "n": 0,
-   "p": 6,
-   "gf": 12,
-   "gs": 42,
+   "p": 7,
+   "gf": 14,
+   "gs": 47,
    "cd": 0
   }
  ],
@@ -899,77 +899,99 @@
      "away": "Oasi del Mare",
      "date": "2026-11-30",
      "time": "21:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 5,
+     "ag": 15
     },
     {
      "home": "A.C. Arzon",
      "away": "Colorimini FC",
      "date": "2026-11-30",
      "time": "22:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 9,
+     "ag": 2
     },
     {
      "home": "Nelson's",
      "away": "Vergiano Calcio",
      "date": "2026-12-03",
      "time": "20:30",
-     "field": "Stella"
+     "field": "Stella",
+     "hg": 5,
+     "ag": 2
     },
     {
      "home": "Manicommio F.C.",
      "away": "The Rimineser F.P.",
      "date": "2026-12-01",
      "time": "21:45",
-     "field": "Coriano"
+     "field": "Coriano",
+     "hg": 1,
+     "ag": 6
     },
     {
      "home": "Tiki FC",
      "away": "Ziba's FC",
      "date": "2026-12-02",
      "time": "21:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 3,
+     "ag": 4
     },
     {
      "home": "Tinto Team",
      "away": "Anfiteatro FC",
      "date": "2026-12-02",
      "time": "22:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 4,
+     "ag": 4
     },
     {
      "home": "Apay Ewallet Team",
      "away": "Flamingo FC",
      "date": "2026-12-02",
      "time": "21:00",
-     "field": "Stella"
+     "field": "Stella",
+     "hg": 8,
+     "ag": 3
     },
     {
      "home": "AC Ciechi",
      "away": "Vibes Viserbella",
      "date": "2026-12-02",
      "time": "22:00",
-     "field": "Stella"
+     "field": "Stella",
+     "hg": 1,
+     "ag": 3
     },
     {
      "home": "Quei Bravi Ragazzi",
      "away": "Post Meridian FC",
      "date": "2026-12-03",
      "time": "21:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 14,
+     "ag": 0
     },
     {
      "home": "Riccione's Brothers FC",
      "away": "Los Diez",
      "date": "2026-12-03",
      "time": "22:00",
-     "field": "Riccione"
+     "field": "Riccione",
+     "hg": 4,
+     "ag": 2
     },
     {
      "home": "Siamo Questi",
      "away": "Barrumba Calcio Rimini",
      "date": "2026-12-03",
      "time": "21:30",
-     "field": "Stella"
+     "field": "Stella",
+     "hg": 3,
+     "ag": 5
     }
    ],
    "rest": "Rose and Crown"
@@ -980,7 +1002,6 @@
     {
      "home": "Ziba's FC",
      "away": "Nelson's",
-     "cal": true,
      "date": "2026-12-07",
      "time": "21:00",
      "field": "Riccione"
@@ -988,7 +1009,6 @@
     {
      "home": "AC Ciechi",
      "away": "A.C. Arzon",
-     "cal": true,
      "date": "2026-12-07",
      "time": "22:00",
      "field": "Riccione"
@@ -996,7 +1016,6 @@
     {
      "home": "Oasi del Mare",
      "away": "Anfiteatro FC",
-     "cal": true,
      "date": "2026-12-09",
      "time": "21:00",
      "field": "Riccione"
@@ -1004,7 +1023,6 @@
     {
      "home": "The Rimineser F.P.",
      "away": "Casa Beach 27 Riccione",
-     "cal": true,
      "date": "2026-12-09",
      "time": "22:00",
      "field": "Riccione"
@@ -1012,7 +1030,6 @@
     {
      "home": "Post Meridian FC",
      "away": "Vibes Viserbella",
-     "cal": true,
      "date": "2026-12-09",
      "time": "21:00",
      "field": "Stella"
@@ -1020,7 +1037,6 @@
     {
      "home": "Apay Ewallet Team",
      "away": "Tinto Team",
-     "cal": true,
      "date": "2026-12-09",
      "time": "22:00",
      "field": "Stella"
@@ -1028,23 +1044,20 @@
     {
      "home": "Colorimini FC",
      "away": "Tiki FC",
-     "cal": true,
-     "date": "2026-12-10",
-     "time": "20:45",
+     "date": "2026-12-09",
+     "time": "21:00",
      "field": "Coriano"
     },
     {
      "home": "Quei Bravi Ragazzi",
      "away": "Flamingo FC",
-     "cal": true,
      "date": "2026-12-10",
-     "time": "21:45",
-     "field": "Coriano"
+     "time": "22:00",
+     "field": "Stella"
     },
     {
      "home": "Riccione's Brothers FC",
      "away": "Vergiano Calcio",
-     "cal": true,
      "date": "2026-12-10",
      "time": "21:00",
      "field": "Riccione"
@@ -1052,7 +1065,6 @@
     {
      "home": "Barrumba Calcio Rimini",
      "away": "Manicommio F.C.",
-     "cal": true,
      "date": "2026-12-10",
      "time": "22:00",
      "field": "Riccione"
@@ -1060,7 +1072,6 @@
     {
      "home": "Siamo Questi",
      "away": "Rose and Crown",
-     "cal": true,
      "date": "2026-12-10",
      "time": "21:00",
      "field": "Stella"
@@ -1169,7 +1180,8 @@
   "Calcio a 7 _ giornata 3 _ N. 4 del 06-11-26 - gg 3.pdf",
   "Calcio a 7 _ giornata 4 _ N. 5 del 13-11-26 - gg 4.pdf",
   "Calcio a 7 _ giornata 5 _ N. 6 del 20-11-26 - gg 5.pdf",
-  "Calcio a 7 _ giornata 6 _ N. 7 del 27-11-26 - gg 6.pdf"
+  "Calcio a 7 _ giornata 6 _ N. 7 del 27-11-26 - gg 6.pdf",
+  "Calcio a 7 _ giornata 7 _ N. 8 del 04-12-26 - gg 7.pdf"
  ],
  "cards": {
   "Nelson's": {
@@ -1180,7 +1192,7 @@
   "Tinto Team": {
    "amm": 4,
    "esp": 1,
-   "diff": 1
+   "diff": 2
   },
   "Post Meridian FC": {
    "amm": 2,
@@ -1195,7 +1207,7 @@
   "Barrumba Calcio Rimini": {
    "amm": 3,
    "esp": 0,
-   "diff": 5
+   "diff": 6
   },
   "Manicommio F.C.": {
    "amm": 1,
@@ -1208,12 +1220,12 @@
    "diff": 0
   },
   "Riccione's Brothers FC": {
-   "amm": 5,
+   "amm": 6,
    "esp": 0,
-   "diff": 1
+   "diff": 4
   },
   "Apay Ewallet Team": {
-   "amm": 2,
+   "amm": 3,
    "esp": 0,
    "diff": 0
   },
@@ -1223,23 +1235,23 @@
    "diff": 0
   },
   "Vibes Viserbella": {
-   "amm": 4,
+   "amm": 5,
    "esp": 0,
    "diff": 0
   },
   "Quei Bravi Ragazzi": {
    "amm": 4,
    "esp": 0,
-   "diff": 1
+   "diff": 2
   },
   "Flamingo FC": {
-   "amm": 2,
+   "amm": 3,
    "esp": 1,
-   "diff": 0
+   "diff": 1
   },
   "Los Diez": {
    "amm": 3,
-   "esp": 0,
+   "esp": 1,
    "diff": 0
   },
   "A.C. Arzon": {
@@ -1250,22 +1262,22 @@
   "The Rimineser F.P.": {
    "amm": 5,
    "esp": 0,
-   "diff": 2
+   "diff": 3
   },
   "Oasi del Mare": {
    "amm": 2,
    "esp": 1,
-   "diff": 1
+   "diff": 2
   },
   "Colorimini FC": {
    "amm": 1,
    "esp": 0,
-   "diff": 2
+   "diff": 3
   },
   "Anfiteatro FC": {
    "amm": 2,
    "esp": 0,
-   "diff": 1
+   "diff": 2
   },
   "Ziba's FC": {
    "amm": 1,
@@ -1274,6 +1286,11 @@
   },
   "Rose and Crown": {
    "amm": 2,
+   "esp": 0,
+   "diff": 0
+  },
+  "Tiki FC": {
+   "amm": 1,
    "esp": 0,
    "diff": 0
   }
@@ -1292,9 +1309,19 @@
    "goals": 17
   },
   {
+   "name": "Lasagni Edoardo",
+   "team": "Oasi del Mare",
+   "goals": 16
+  },
+  {
    "name": "Re Pietro",
    "team": "Tiki FC",
-   "goals": 13
+   "goals": 15
+  },
+  {
+   "name": "Sarti Lorenzo",
+   "team": "Quei Bravi Ragazzi",
+   "goals": 15
   },
   {
    "name": "Billi Matteo",
@@ -1302,8 +1329,8 @@
    "goals": 12
   },
   {
-   "name": "Lasagni Edoardo",
-   "team": "Oasi del Mare",
+   "name": "Parrotta Alex",
+   "team": "Anfiteatro FC",
    "goals": 12
   },
   {
@@ -1314,36 +1341,41 @@
   {
    "name": "Pompei Giovanni",
    "team": "The Rimineser F.P.",
-   "goals": 9
-  },
-  {
-   "name": "Sarti Lorenzo",
-   "team": "Quei Bravi Ragazzi",
-   "goals": 9
-  },
-  {
-   "name": "Parrotta Alex",
-   "team": "Anfiteatro FC",
-   "goals": 8
-  },
-  {
-   "name": "Bartolucci Dennis",
-   "team": "Manicommio F.C.",
-   "goals": 8
-  },
-  {
-   "name": "Baronio Alessandro",
-   "team": "Tinto Team",
-   "goals": 7
+   "goals": 10
   },
   {
    "name": "Mani Xheladin",
    "team": "Oasi del Mare",
+   "goals": 9
+  },
+  {
+   "name": "Bartolucci Dennis",
+   "team": "Manicommio F.C.",
+   "goals": 9
+  },
+  {
+   "name": "Baronio Alessandro",
+   "team": "Tinto Team",
+   "goals": 8
+  },
+  {
+   "name": "Pari Leonardo",
+   "team": "Riccione's Brothers FC",
+   "goals": 7
+  },
+  {
+   "name": "Biagioli Giovanni",
+   "team": "Flamingo FC",
    "goals": 7
   },
   {
    "name": "Punzo Alessandro",
    "team": "AC Ciechi",
+   "goals": 7
+  },
+  {
+   "name": "Ricci Andrea",
+   "team": "Riccione's Brothers FC",
    "goals": 7
   },
   {
@@ -1362,23 +1394,23 @@
    "goals": 6
   },
   {
-   "name": "Pari Leonardo",
-   "team": "Riccione's Brothers FC",
+   "name": "Fattori Enrico",
+   "team": "Barrumba Calcio Rimini",
+   "goals": 6
+  },
+  {
+   "name": "Lucidi Elia",
+   "team": "The Rimineser F.P.",
    "goals": 6
   },
   {
    "name": "Conti Carlo",
    "team": "Riccione's Brothers FC",
-   "goals": 5
+   "goals": 6
   },
   {
    "name": "Rodriguez Maza Andrea",
    "team": "AC Ciechi",
-   "goals": 5
-  },
-  {
-   "name": "Ricci Andrea",
-   "team": "Riccione's Brothers FC",
    "goals": 5
   },
   {
@@ -1387,160 +1419,70 @@
    "goals": 5
   },
   {
-   "name": "Biagioli Giovanni",
-   "team": "Flamingo FC",
-   "goals": 5
-  },
-  {
    "name": "Labudiak Valerii",
    "team": "Rose and Crown",
    "goals": 5
   },
   {
-   "name": "Marigliano Kevin",
-   "team": "Barrumba Calcio Rimini",
-   "goals": 4
-  },
-  {
-   "name": "Brighi Matteo",
-   "team": "Barrumba Calcio Rimini",
-   "goals": 4
-  },
-  {
-   "name": "Perilli Stefano",
-   "team": "Ziba's FC",
-   "goals": 4
-  },
-  {
-   "name": "Mei Michele",
-   "team": "Ziba's FC",
-   "goals": 4
-  },
-  {
-   "name": "Rojas Saravia Walter Jair",
-   "team": "Anfiteatro FC",
-   "goals": 4
-  },
-  {
-   "name": "Ancora Jacopo",
-   "team": "Tiki FC",
-   "goals": 4
-  },
-  {
-   "name": "Montemaggi Matteo",
-   "team": "Vergiano Calcio",
-   "goals": 4
+   "name": "Borgognoni Mattia",
+   "team": "A.C. Arzon",
+   "goals": 5
   },
   {
    "name": "Fabbri Nicola",
    "team": "Casa Beach 27 Riccione",
-   "goals": 4
+   "goals": 5
   },
   {
-   "name": "Dioletta Filippo",
-   "team": "Colorimini FC",
-   "goals": 4
-  },
-  {
-   "name": "Cavalieri Luca",
-   "team": "The Rimineser F.P.",
-   "goals": 4
-  },
-  {
-   "name": "Magi Mirco",
-   "team": "A.C. Arzon",
-   "goals": 4
-  },
-  {
-   "name": "Paglia Nicola",
-   "team": "Tinto Team",
-   "goals": 4
-  },
-  {
-   "name": "Fattori Enrico",
-   "team": "Barrumba Calcio Rimini",
-   "goals": 4
-  },
-  {
-   "name": "Paolucci Nicola",
-   "team": "Quei Bravi Ragazzi",
-   "goals": 4
-  },
-  {
-   "name": "Amadori Francesco",
-   "team": "Riccione's Brothers FC",
-   "goals": 4
+   "name": "Ancora Jacopo",
+   "team": "Tiki FC",
+   "goals": 5
   }
  ],
  "discipline": {
   "ammonizioni": [
    {
-    "name": "D'Angeli Enrico",
+    "name": "Renzetti Marco",
     "team": "Apay Ewallet Team",
     "note": ""
    },
    {
-    "name": "Spadoni Nicola",
-    "team": "Nelson's",
+    "name": "Ugolini Luca",
+    "team": "Flamingo FC",
     "note": ""
    },
    {
-    "name": "Ceka Leonard",
-    "team": "Oasi del Mare",
+    "name": "Cippelletti Daniel",
+    "team": "Vibes Viserbella",
     "note": ""
    },
    {
-    "name": "Molinari Manuel",
-    "team": "Siamo Questi",
+    "name": "Tronconi Luca",
+    "team": "Tiki FC",
     "note": ""
    },
    {
-    "name": "Angelini Massimo",
-    "team": "Casa Beach 27 Riccione",
-    "note": ""
-   },
-   {
-    "name": "Pari Leonardo",
+    "name": "D'Ercoli Federico",
     "team": "Riccione's Brothers FC",
     "note": ""
-   },
+   }
+  ],
+  "diffide": [
    {
     "name": "Capelli Giorgio",
     "team": "Flamingo FC",
     "note": ""
    },
    {
-    "name": "Pompei Giovanni",
-    "team": "The Rimineser F.P.",
+    "name": "Conti Carlo",
+    "team": "Riccione's Brothers FC",
     "note": ""
    },
    {
-    "name": "Fornari Giacomo",
-    "team": "The Rimineser F.P.",
+    "name": "Urbinati Federico",
+    "team": "Riccione's Brothers FC",
     "note": ""
    },
-   {
-    "name": "Agostini Tommaso",
-    "team": "Quei Bravi Ragazzi",
-    "note": ""
-   },
-   {
-    "name": "Tamagnini Federico",
-    "team": "Quei Bravi Ragazzi",
-    "note": ""
-   },
-   {
-    "name": "Matute Montesdeoca Joseph Anthony",
-    "team": "Quei Bravi Ragazzi",
-    "note": ""
-   },
-   {
-    "name": "Klyvchuk Denys",
-    "team": "Rose and Crown",
-    "note": ""
-   }
-  ],
-  "diffide": [
    {
     "name": "Patimo Giacomo",
     "team": "Tinto Team",
@@ -1584,18 +1526,8 @@
   ],
   "squalifiche": [
    {
-    "name": "Montironi Luca",
-    "team": "Tinto Team",
-    "note": "2 giornate"
-   },
-   {
-    "name": "Foscoli Nicola",
-    "team": "A.C. Arzon",
-    "note": "1 giornata"
-   },
-   {
-    "name": "Galli Elia",
-    "team": "A.C. Arzon",
+    "name": "Giammaria Christian",
+    "team": "Los Diez",
     "note": "1 giornata"
    }
   ]
