@@ -2,9 +2,12 @@
  "evento": {
   "date": "2026-12-01",
   "giornata": 7,
+  "gol_fatti": 6,
+  "gol_subiti": 1,
   "home": false,
   "location": "Campo Coriano",
   "opponent": "Manicommio F.C.",
+  "result": "6-1",
   "time": "21:45",
   "type": "partita"
  },
